@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c2d"><meta name="description" content="Seguimiento familiar de composición corporal">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>FamiliaFit 2.0</title>
+<title>FamiliaFit 2.1</title>
 <style>
 :root{--bg:#0b1422;--panel:#132238;--panel2:#1a2d46;--line:#29415e;--text:#eef5ff;--muted:#9db0c8;--blue:#55adff;--blue2:#2379c9;--danger:#ff7777;--good:#5bd6a2;--radius:18px}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d30,#09111d 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -31,7 +31,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||empty()}catch{
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(v){return v===null||v===undefined||v===''?'—':Number(v).toLocaleString('es-ES',{maximumFractionDigits:2})}
-function dateNow(){return new Date().toISOString().slice(0,16)}
+function dateNow(){const d=new Date();const pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function latest(id){return db.measurements.filter(x=>x.memberId===id).sort((a,b)=>b.date.localeCompare(a.date))[0]}
 function memberName(id){return db.members.find(m=>m.id===id)?.name||'Perfil eliminado'}
 function toast(t){let e=document.querySelector('#toast');e.textContent=t;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),2200)}
